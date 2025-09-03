@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\Organizer;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class OrganizerServices
 {
@@ -45,6 +47,23 @@ class OrganizerServices
 
     public function generalInfo($request)
     {
-        dd($request);
+        if ($request->hasFile('organization_logo')) {
+            $uploadedFileUrl = Cloudinary::uploadFile(
+                $request->file('organization_logo')->getRealPath()
+            )->getSecurePath();
+
+            return response()->json([
+                'status' => 1,
+                'message' => 'Image uploaded successfully',
+                'url' => $uploadedFileUrl,
+            ]);
+        } else {
+            return response()->json([
+                'status' => 0,
+                'message' => 'No file selected for upload'
+            ], 400);
+        }
+        dd($uploadedFileUrl);
+        return response()->json(['url' => $uploadedFileUrl]);
     }
 }
