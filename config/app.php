@@ -103,7 +103,9 @@ return [
         ...array_filter(
             explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
         ),
+       CloudinaryLabs\CloudinaryLaravel\CloudinaryServiceProvider::class, 
     ],
+    
 
     /*
     |--------------------------------------------------------------------------
@@ -122,5 +124,12 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+
+    
+
+    // CloudinaryLabs\CloudinaryLaravel
+
+
 
 ];
