@@ -1,0 +1,11 @@
+payment interation step 
+1.Creat the account get the API key and put it into the env and then 
+2.Create the instance and passed it into payment dashaboed
+
+
+
+
+
+Route::post('/payment/order', [PaymentController::class, 'createOrder']);   // 🔹 create order
+Route::post('/payment/verify', [PaymentController::class, 'verifyPayment']); // 🔹 verify after success
+Route::post('/payment/webhook', [PaymentController::class, 'handleWebhook']); //webhook
