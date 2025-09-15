@@ -23,5 +23,8 @@ Route::prefix('master')->controller(MasterController::class)->group(function (){
     Route::post('/entry-type', 'entryType'); //entry type
     Route::post('/sub-entry-type','subEntryType'); //Sub entry Type
     Route::post('/event-format','eventFormats'); //Event formats
+    Route::post('/age-category' , 'ageCaterory');
+    Route::post('/weight-category','weightCategory');
+    Route::post('/gendar-participant','gendarParticipant');
 
 });

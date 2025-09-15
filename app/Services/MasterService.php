@@ -65,4 +65,28 @@ class MasterService
         }
 
 
+        public function ageCategory($request)
+        {
+            if ($request->id) {
+                $findId = AgeCategories::find($request->id);
+                if (!$findId) {
+                    return "ID not found";
+                }
+                $findId->title    = $request->title;
+                $findId->min_age  = $request->min_age;
+                $findId->max_age  = $request->max_age;
+                $findId->status   = $request->status ?? $findId->status; old rahega
+                $findId->save();
+                return $findId;
+            } else {
+                $requestData = $request->all();
+                $requestData['status'] = "Active"; 
+
+                $data = AgeCategories::create($requestData);
+                return $data;
+            }
+        }
+
+
+
 }

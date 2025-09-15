@@ -146,5 +146,77 @@ class MasterController extends Controller
         ]);
     }
 
-   
+   public function ageCaterory(Request $request){
+
+    $validator = Validator::make($request->all(),[
+        'title' => 'required|string',
+        'min_age' =>'required|min:10',
+        'max_age' => 'required|max:20',
+        'status' => 'required|in:ACTIVE,INACTIVE'
+    ]);
+
+        if($validator->fails()){
+            return response->json($request->all(),[
+                'status' => 0,
+                'message' => implode(', ',$validator->errors()->all()),
+            ],401);
+        }
+
+        $data = $this->masterService->ageCaterory($request);
+
+        return response->json([
+            'status' => 1,
+            'message' => 'Age Caterory fetch successfully',
+            'data' => $data
+        ]);
+   }
+
+     public function weightCategory(Request $request){
+
+        $validator = Validator::make($request->all(),[
+            'title' => 'required|string',
+            'min_weight' =>'required|min:10',
+            'max_weight' => 'required|max:20',
+            'status' => 'required|in:ACTIVE,INACTIVE'
+        ]);
+
+            if($validator->fails()){
+                return response->json($request->all(),[
+                    'status' => 0,
+                    'message' => implode(', ',$validator->errors()->all()),
+                ],401);
+            }
+
+            $data = $this->masterService->weightCategory($request);
+
+            return response->json([
+                'status' => 1,
+                'message' => 'Weight Category fetch successfully',
+                'data' => $data
+            ]);
+       }
+
+     public function gendarParticipant(Request $request){
+
+                $validator = Validator::make($request->all(),[
+                    'title' => 'required|string',
+                ]);
+
+                    if($validator->fails()){
+                        return response->json($request->all(),[
+                            'status' => 0,
+                            'message' => implode(', ',$validator->errors()->all()),
+                        ],401);
+                    }
+
+                    $data = $this->masterService->gendarParticipant($request);
+
+                    return response->json([
+                        'status' => 1,
+                        'message' => 'Gendar Participant fetch successfully',
+                        'data' => $data
+                    ]);
+        }
+
 }
+ 
