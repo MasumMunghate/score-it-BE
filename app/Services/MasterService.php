@@ -4,6 +4,8 @@ namespace App\Services;
 use App\Models\Sport;
 use App\Models\SportType;
 use App\Models\EntryTypes;
+use App\Models\WeightCategories;
+use App\Models\GenderParticipation;
 
 class MasterService
 {
@@ -49,7 +51,6 @@ class MasterService
                     return $data;
                 }
         }
-
         public function entryType($request)
         {
             if($request->id)
@@ -63,8 +64,6 @@ class MasterService
                 
             }
         }
-
-
         public function ageCategory($request)
         {
             if ($request->id) {
@@ -75,18 +74,51 @@ class MasterService
                 $findId->title    = $request->title;
                 $findId->min_age  = $request->min_age;
                 $findId->max_age  = $request->max_age;
-                $findId->status   = $request->status ?? $findId->status; old rahega
+                $findId->status   = $request->status ?? $findId->status; 
                 $findId->save();
                 return $findId;
             } else {
                 $requestData = $request->all();
-                $requestData['status'] = "Active"; 
+                $requestData['status'] = "ACTIVE"; 
 
                 $data = AgeCategories::create($requestData);
                 return $data;
             }
         }
-
-
-
+        public function weightCategory($request){
+           if($request->id){
+                $checkId = WeightCategories::find($request->id);
+                if(!$checkId){
+                    return 'Id is not present';
+                }
+              $checkId->title = $request->title;
+              $checkId->min_weight = $request->min_weight;
+              $checkId->max_weight = $request->max_weight;
+              $checkId->status = $request->status;
+               $checkId->save();
+              return $checkId;
+           }else{
+            $requestData = $request->all();
+            $requestData['status'] = "ACTIVE";
+            $data = WeightCategories::create($requestData);
+            return $data;
+           }
+        }   
+         public function gendarParticipant($request){
+           if($request->id){
+                $checkId = GenderParticipation::find($request->id);
+                if(!$checkId){
+                    return 'Id is not present';
+                }
+              $checkId->title = $request->title;
+              $checkId->status = $request->status;
+               $checkId->save();
+              return $checkId;
+           }else{
+            $requestData = $request->all();
+            $requestData['status'] = "ACTIVE";
+            $data = GenderParticipation::create($requestData);
+            return $data;
+           }
+        } 
 }

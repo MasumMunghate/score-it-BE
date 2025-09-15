@@ -175,13 +175,13 @@ class MasterController extends Controller
 
         $validator = Validator::make($request->all(),[
             'title' => 'required|string',
-            'min_weight' =>'required|min:10',
-            'max_weight' => 'required|max:20',
+            'min_weight' =>'required|min:1',
+            'max_weight' => 'required|max:3',
             'status' => 'required|in:ACTIVE,INACTIVE'
         ]);
 
             if($validator->fails()){
-                return response->json($request->all(),[
+                return response()->json([
                     'status' => 0,
                     'message' => implode(', ',$validator->errors()->all()),
                 ],401);
@@ -189,7 +189,7 @@ class MasterController extends Controller
 
             $data = $this->masterService->weightCategory($request);
 
-            return response->json([
+            return response()->json([
                 'status' => 1,
                 'message' => 'Weight Category fetch successfully',
                 'data' => $data
@@ -203,7 +203,7 @@ class MasterController extends Controller
                 ]);
 
                     if($validator->fails()){
-                        return response->json($request->all(),[
+                        return response()->json([
                             'status' => 0,
                             'message' => implode(', ',$validator->errors()->all()),
                         ],401);
@@ -211,12 +211,13 @@ class MasterController extends Controller
 
                     $data = $this->masterService->gendarParticipant($request);
 
-                    return response->json([
+                    return response()->json([
                         'status' => 1,
                         'message' => 'Gendar Participant fetch successfully',
                         'data' => $data
                     ]);
         }
+
 
 }
  
